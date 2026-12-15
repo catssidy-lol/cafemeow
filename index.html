@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5ecd9" />
+    <title>Café Meow! — House Special: Chaos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="welcome-screen" id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-layout">
+          <div class="welcome-copy">
+            <h1 id="welcome-title">Café <span>Meow!</span></h1>
+            <button class="start-button" id="start-shift">
+              <span>Enter the café</span>
+            </button>
+          </div>
+
+          <div class="welcome-art" role="img" aria-label="A pastel café counter with a cat-shaped latte, strawberry cake, croissants, and matcha">
+            <svg class="welcome-illustration" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <pattern id="wallTiles" width="62" height="46" patternUnits="userSpaceOnUse">
+                  <path d="M0 45.5H62M61.5 0V46" fill="none" stroke="#755642" stroke-opacity=".12" stroke-width="2" />
+                </pattern>
+                <pattern id="counterStripes" width="86" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M0 0H43V30H0Z" fill="#f3d9b2" />
+                </pattern>
+                <clipPath id="windowClip"><rect x="54" y="115" width="390" height="332" rx="8" /></clipPath>
+              </defs>
+              <rect width="1200" height="700" fill="#e8d6b8" />
+              <rect width="1200" height="475" fill="#efdfc3" />
+              <rect width="1200" height="475" fill="url(#wallTiles)" />
+
+              <g stroke="#39271f" stroke-width="8" stroke-linejoin="round">
+                <rect x="38" y="93" width="422" height="382" rx="14" fill="#fff0d4" />
+                <g clip-path="url(#windowClip)" stroke="none">
+                  <rect x="54" y="115" width="390" height="332" fill="#b9d6cb" />
+                  <circle cx="368" cy="177" r="36" fill="#f1c34f" />
+                  <path d="M54 306Q154 250 245 306T444 290V447H54Z" fill="#92aa75" />
+                  <path d="M54 354Q155 295 258 348T444 335V447H54Z" fill="#708e5e" />
+                  <path d="M70 420Q151 339 216 420M275 443Q342 342 427 408" fill="none" stroke="#54754d" stroke-width="18" />
+                </g>
+                <path d="M68 104V457M248 104V457M430 104V457M48 276H450" fill="none" stroke="#fff4dd" stroke-width="17" />
+                <path d="M36 155H462" fill="none" stroke="#39271f" stroke-width="7" />
+                <path d="M48 154V92H450V154" fill="#fff2d6" />
+                <path d="M48 96H124V153H48ZM200 96H274V153H200ZM350 96H430V153H350Z" fill="#7e9c70" stroke="none" />
+                <path d="M124 96H200V153H124ZM274 96H350V153H274Z" fill="#fff3d8" stroke="none" />
+                <path d="M48 154H450" fill="none" />
+              </g>
+
+              <g stroke="#39271f" stroke-width="7" stroke-linejoin="round">
+                <path d="M530 117H760V284H530Z" fill="#778766" />
+                <path d="M547 136H743" fill="none" stroke="#f3d8ad" stroke-width="5" stroke-dasharray="9 10" />
+                <text x="645" y="166" fill="#fff0d4" stroke="none" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="bold" letter-spacing="3">TODAY'S MENU</text>
+                <text x="550" y="205" fill="#fff0d4" stroke="none" font-family="Georgia,serif" font-size="20">Purr-over coffee</text>
+                <text x="550" y="241" fill="#fff0d4" stroke="none" font-family="Georgia,serif" font-size="20">Paw-stry of the day</text>
+                <text x="550" y="274" fill="#fff0d4" stroke="none" font-family="Georgia,serif" font-size="20">Cat-puccino</text>
+                <path d="M555 216H732M555 251H732" fill="none" stroke="#dfc79e" stroke-width="2" stroke-dasharray="5 7" />
+              </g>
+
+              <g stroke="#39271f" stroke-width="7" stroke-linejoin="round">
+                <path d="M793 104V247M783 247H810" fill="none" stroke-linecap="round" />
+                <path d="M749 250Q797 204 844 250L830 287H764Z" fill="#d5a35b" />
+                <path d="M1023 113V257" fill="none" stroke-linecap="round" />
+                <path d="M971 254Q1023 205 1076 254L1059 291H988Z" fill="#d5a35b" />
+              </g>
+              <g fill="#758f65" stroke="#39271f" stroke-width="5">
+                <path d="M785 262Q733 223 750 197Q784 208 794 257Z" />
+                <path d="M801 261Q804 215 843 206Q850 239 808 267Z" />
+                <path d="M1021 265Q967 225 983 198Q1018 212 1029 260Z" />
+                <path d="M1037 263Q1041 217 1079 207Q1085 240 1044 268Z" />
+              </g>
+              <g stroke="#39271f" stroke-width="7" stroke-linejoin="round">
+                <path d="M534 326H846V352H534Z" fill="#986b49" />
+                <path d="M561 326V369M814 326V369" fill="none" />
+                <path d="M576 324V292Q576 276 594 276H620Q637 276 637 292V324" fill="#fff0d4" />
+                <path d="M585 297Q605 281 628 297M654 322V280Q654 269 665 269H692Q704 269 704 281V322" fill="#d59c66" />
+                <path d="M672 286H690" fill="none" stroke="#f2d5a6" stroke-width="4" />
+                <path d="M724 321V285Q724 273 736 273H766Q778 273 778 285V321" fill="#e7b5a2" />
+                <path d="M732 289H770" fill="none" stroke="#fff0d4" stroke-width="4" />
+              </g>
+
+              <g stroke="#39271f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M547 467Q550 488 694 491Q825 489 831 467" fill="#f3e5c7" />
+                <path d="M785 402Q850 391 852 433Q850 466 800 463" fill="none" stroke-width="13" />
+                <path d="M785 412Q826 407 826 434Q823 451 795 448" fill="none" stroke="#d7ae82" stroke-width="6" />
+                <path d="M570 405Q580 390 691 390Q798 390 808 405L792 465Q789 479 689 480Q589 478 584 465Z" fill="#8f563e" />
+                <ellipse cx="689" cy="405" rx="120" ry="25" fill="#5e392b" />
+                <ellipse cx="689" cy="402" rx="103" ry="16" fill="#bd8054" stroke-width="4" />
+                <path d="M617 400Q615 381 628 365L644 335L672 364Q692 349 707 363L731 334L748 371Q766 385 756 405Q750 431 687 432Q627 430 617 400Z" fill="#fff5df" stroke-width="6" />
+                <path d="M641 383Q652 371 665 385M714 384Q727 371 740 383" fill="none" stroke="#a56c4b" stroke-width="6" />
+                <path d="M679 395L689 402L700 395M680 403Q690 415 702 403" fill="none" stroke="#a56c4b" stroke-width="5" />
+                <path d="M675 406L657 411M675 413L656 420M705 406L723 411M705 413L724 420" fill="none" stroke="#a56c4b" stroke-width="3" />
+                <path d="M608 436Q626 426 647 438Q655 444 647 458Q631 466 611 454Z" fill="#fff5df" />
+                <path d="M726 439Q745 426 765 437Q779 448 766 460Q746 467 729 456Z" fill="#fff5df" />
+                <path d="M586 466Q690 489 792 466" fill="none" stroke="#39271f" stroke-width="4" />
+              </g>
+
+              <path d="M0 482H1200V700H0Z" fill="#bb865c" stroke="#39271f" stroke-width="9" />
+              <path d="M0 512H1200M0 583H1200M0 654H1200" fill="none" stroke="#815438" stroke-width="5" />
+              <path d="M80 482V700M300 512V583M530 583V654M760 512V583M1030 583V654" fill="none" stroke="#815438" stroke-width="4" />
+              <path d="M0 479H1200" fill="none" stroke="#39271f" stroke-width="14" />
+
+              <g stroke="#39271f" stroke-width="8" stroke-linejoin="round">
+                <path d="M127 469V418Q127 399 145 399H282Q302 399 302 421V469Z" fill="#859479" />
+                <rect x="146" y="418" width="42" height="32" rx="4" fill="#f5e5c4" />
+                <path d="M207 450V418Q207 404 222 404H269Q284 404 284 419V450" fill="#6c5342" />
+                <path d="M200 450H289" fill="none" stroke="#f0d7ae" stroke-width="7" />
+              </g>
+              <g stroke="#39271f" stroke-width="7" stroke-linejoin="round">
+                <path d="M309 427V391Q309 372 329 372H531Q552 372 552 392V427Z" fill="#d9eee1" fill-opacity=".72" />
+                <path d="M309 429H552V471H309Z" fill="#bd8456" />
+                <path d="M321 440H540V462H321Z" fill="#f0d5aa" />
+                <path d="M320 427H542" fill="none" stroke="#39271f" stroke-width="8" />
+                <path d="M328 397L328 414M527 394L527 415" fill="none" stroke="#fff9e9" stroke-width="7" stroke-linecap="round" />
+                <path d="M326 427Q346 397 365 425Q385 400 405 427Z" fill="#e2a858" />
+                <path d="M337 422Q346 411 354 423M373 423Q383 410 393 423" fill="none" stroke="#f8dda5" stroke-width="4" />
+                <path d="M414 427V399L452 399L472 427Z" fill="#f3ce9e" />
+                <path d="M414 412H461M420 420H466" fill="none" stroke="#d57f69" stroke-width="7" />
+                <path d="M418 399Q439 386 458 399" fill="#fff0d4" />
+                <path d="M429 393Q424 383 431 380Q439 383 435 392M447 393Q443 383 450 381Q458 384 452 394" fill="#d76560" />
+                <path d="M481 427Q490 399 512 405Q528 412 529 427Z" fill="#eabf71" />
+                <path d="M491 418Q504 409 520 418" fill="none" stroke="#fff0d4" stroke-width="6" />
+                <circle cx="502" cy="408" r="4" fill="#d76560" />
+                <path d="M482 387L487 376M492 384L495 371M505 384L510 374" fill="none" stroke="#fff9e9" stroke-width="4" stroke-linecap="round" />
+              </g>
+
+              <g stroke="#39271f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M842 462Q803 431 817 377Q825 337 861 324" fill="none" stroke="#efe2c6" stroke-width="20" />
+                <path d="M826 389Q794 363 807 343" fill="none" stroke="#39271f" stroke-width="9" />
+                <path d="M883 472Q844 433 851 384Q856 353 885 343Q917 356 925 397L944 474Z" fill="#f7eedc" />
+                <path d="M852 393Q866 373 890 387Q904 403 882 417Q860 419 852 393Z" fill="#dc965d" />
+                <path d="M915 402Q934 384 950 408Q960 431 935 439Z" fill="#948c79" />
+                <path d="M855 353L849 317L882 338L900 307L916 356" fill="#f7eedc" />
+                <path d="M863 343L859 328L875 340M898 337L907 322L910 349" fill="#dcaa91" stroke-width="5" />
+                <path d="M859 461Q898 440 931 462L949 492H847Z" fill="#f7eedc" />
+                <path d="M855 458Q896 443 937 460L946 482H850Z" fill="#839277" stroke-width="6" />
+                <path d="M869 465V479M918 464V479" fill="none" stroke="#f3e5c9" stroke-width="5" />
+                <path d="M874 380V391M913 380V391" fill="none" stroke="#39271f" stroke-width="10" />
+                <path d="M891 402L900 408L908 402M890 408Q899 423 911 409" fill="none" stroke-width="5" />
+                <path d="M884 411L861 416M884 418L861 428M914 412L938 416M914 420L938 428" fill="none" stroke-width="4" />
+                <path d="M869 455Q884 437 901 457Q915 438 932 456" fill="none" stroke="#39271f" stroke-width="5" />
+              </g>
+              <g fill="#e9a29a">
+                <ellipse cx="867" cy="407" rx="10" ry="5" />
+                <ellipse cx="922" cy="407" rx="10" ry="5" />
+              </g>
+              <g stroke="#39271f" stroke-width="6" stroke-linejoin="round">
+                <path d="M1013 481V457Q1013 445 1026 445H1072Q1085 445 1085 459V481Z" fill="#fff0d4" />
+                <path d="M1085 454Q1113 449 1102 478H1084" fill="none" />
+                <path d="M1025 457Q1048 436 1074 457" fill="none" stroke="#bb755e" />
+              </g>
+              <g fill="#fff0d4" stroke="#39271f" stroke-width="5">
+                <path d="M493 468Q501 440 530 444Q551 447 557 468Z" />
+                <path d="M514 444Q513 429 524 425" fill="none" stroke-linecap="round" />
+                <path d="M484 468H562" fill="none" />
+              </g>
+              <g fill="#f1c34f" stroke="#39271f" stroke-width="4">
+                <path d="M1134 250Q1150 230 1164 250Q1184 240 1187 261Q1207 264 1194 282Q1203 299 1181 301Q1176 322 1158 307Q1142 321 1137 302Q1115 300 1129 282Q1118 264 1138 261Z" />
+              </g>
+              <circle cx="1160" cy="277" r="5" fill="#39271f" />
+
+              <defs>
+                <pattern id="paperSpeckles" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <circle cx="7" cy="8" r="1.2" fill="#b8bd78" opacity=".22" />
+                  <circle cx="29" cy="25" r=".9" fill="#d3a08b" opacity=".2" />
+                </pattern>
+                <linearGradient id="softWall" x2="0" y2="1">
+                  <stop stop-color="#f8f6cd" />
+                  <stop offset="1" stop-color="#ebefc7" />
+                </linearGradient>
+                <linearGradient id="softWood" x2="0" y2="1">
+                  <stop stop-color="#c88f65" />
+                  <stop offset=".45" stop-color="#d9a77d" />
+                  <stop offset="1" stop-color="#ad704b" />
+                </linearGradient>
+                <linearGradient id="ceramic" x2="0" y2="1">
+                  <stop stop-color="#fffaf0" />
+                  <stop offset=".48" stop-color="#e7cfad" />
+                  <stop offset="1" stop-color="#b77955" />
+                </linearGradient>
+                <linearGradient id="espresso" x2="0" y2="1">
+                  <stop stop-color="#c68b5c" />
+                  <stop offset="1" stop-color="#633d2e" />
+                </linearGradient>
+                <linearGradient id="creamFoam" x2="0" y2="1">
+                  <stop stop-color="#fffdf3" />
+                  <stop offset=".78" stop-color="#f5e9d1" />
+                  <stop offset="1" stop-color="#e5cda9" />
+                </linearGradient>
+                <linearGradient id="pastryGlaze" x2="0" y2="1">
+                  <stop stop-color="#ffe4a3" />
+                  <stop offset=".62" stop-color="#e6a650" />
+                  <stop offset="1" stop-color="#b86e39" />
+                </linearGradient>
+                <radialGradient id="berryJam">
+                  <stop stop-color="#ffac94" />
+                  <stop offset="1" stop-color="#d95457" />
+                </radialGradient>
+              </defs>
+              <g id="soft-counter-illustration">
+                <rect width="1200" height="700" fill="url(#softWall)" />
+                <rect width="1200" height="700" fill="url(#paperSpeckles)" />
+                <rect y="0" width="1200" height="468" fill="#f8f3d4" opacity=".28" />
+                <path d="M0 448H1200" stroke="#c49a76" stroke-width="3" opacity=".48" />
+
+                <g opacity=".95">
+                  <rect x="742" y="58" width="344" height="344" rx="170" fill="#d2dfc6" />
+                  <rect x="770" y="83" width="287" height="319" rx="142" fill="#c2d7cd" />
+                  <circle cx="1003" cy="154" r="39" fill="#f7d68c" />
+                  <path d="M772 295Q840 244 906 293T1055 286V402H772Z" fill="#a8bd91" />
+                  <path d="M773 336Q840 290 918 338T1056 326V404H773Z" fill="#829f76" />
+                  <path d="M786 398Q817 344 849 399M920 402Q958 340 1001 401" fill="none" stroke="#6f8e68" stroke-width="13" stroke-linecap="round" />
+                  <path d="M885 84V401M772 251H1056" stroke="#f8ead2" stroke-width="12" opacity=".8" />
+                </g>
+
+                <g fill="#9caf84" opacity=".9">
+                  <path d="M1092 321Q1041 276 1063 246Q1098 265 1107 312Q1110 268 1148 259Q1152 296 1111 325Z" />
+                  <path d="M72 319Q35 275 55 247Q87 267 91 308Q99 274 132 268Q135 302 97 324Z" />
+                </g>
+                <g fill="#c5a17e" opacity=".65">
+                  <circle cx="82" cy="380" r="31" /><circle cx="113" cy="368" r="39" /><circle cx="151" cy="388" r="29" />
+                  <circle cx="1095" cy="388" r="34" /><circle cx="1132" cy="375" r="42" /><circle cx="1171" cy="393" r="28" />
+                </g>
+
+                <g>
+                  <rect x="113" y="155" width="296" height="178" rx="10" fill="#8d694f" />
+                  <rect x="126" y="166" width="270" height="155" rx="6" fill="#829573" />
+                  <path d="M141 194H381" stroke="#e9d7b6" stroke-width="3" stroke-dasharray="4 9" opacity=".8" />
+                  <text x="261" y="221" fill="#fff5df" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="3">BAKED FRESH</text>
+                  <text x="261" y="258" fill="#fff5df" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-style="italic">with love &amp; butter</text>
+                  <path d="M221 286Q261 260 301 286" fill="none" stroke="#eacb9e" stroke-width="4" stroke-linecap="round" />
+                  <path d="M244 283Q261 267 278 283Q261 300 244 283Z" fill="#eacb9e" />
+                </g>
+
+                <path d="M-20 478Q579 458 1220 478V720H-20Z" fill="url(#softWood)" />
+                <path d="M0 478Q590 462 1200 478" fill="none" stroke="#9e704e" stroke-width="5" opacity=".7" />
+                <path d="M0 490Q590 474 1200 490" fill="none" stroke="#f0c99c" stroke-width="3" opacity=".65" />
+                <path d="M43 564Q194 549 330 563M58 659Q177 645 307 660M916 568Q1052 551 1174 563M908 660Q1045 644 1160 658" fill="none" stroke="#8d5f43" stroke-width="2" opacity=".28" />
+                <ellipse cx="362" cy="595" rx="244" ry="66" fill="#8c563d" opacity=".21" />
+                <ellipse cx="356" cy="576" rx="234" ry="61" fill="#f4e3c9" />
+                <ellipse cx="356" cy="567" rx="208" ry="42" fill="#fff8e9" />
+
+                <g stroke="#94603c" stroke-width="3" stroke-linejoin="round">
+                  <path d="M168 551Q166 528 189 514Q206 501 224 520Q246 501 267 522Q284 544 268 563Q242 581 201 571Q176 569 168 551Z" fill="url(#pastryGlaze)" />
+                  <path d="M188 542Q204 520 219 540Q232 516 249 538M204 559Q218 538 235 557M239 561Q253 542 266 553" fill="none" stroke="#fff0c8" stroke-width="6" stroke-linecap="round" />
+                  <path d="M206 520Q214 510 223 520M247 522Q256 512 264 524" fill="none" stroke="#ffeec1" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <g stroke="#94603c" stroke-width="3" stroke-linejoin="round">
+                  <path d="M314 551L340 506H404L434 551Z" fill="#f1d29e" />
+                  <path d="M325 533H422L434 551H314Z" fill="#d97d69" />
+                  <path d="M332 517H411" stroke="#fff1d2" stroke-width="11" stroke-linecap="round" />
+                  <path d="M340 506Q370 487 404 506" fill="url(#berryJam)" />
+                  <circle cx="355" cy="502" r="8" fill="#d94f5b" /><circle cx="383" cy="497" r="9" fill="#e65d64" />
+                  <path d="M354 492Q360 482 366 490M381 487Q388 476 394 486" fill="none" stroke="#759765" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <g stroke="#94603c" stroke-width="3" stroke-linejoin="round">
+                  <path d="M469 548Q470 524 490 518Q510 500 532 516Q552 514 562 537Q571 557 548 568Q510 581 482 566Q468 560 469 548Z" fill="url(#pastryGlaze)" />
+                  <path d="M483 545Q501 531 519 544Q539 530 553 544M491 558Q515 545 542 559" fill="none" stroke="#fff0c8" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="501" cy="523" r="4" fill="#fff1ce" stroke="none" /><circle cx="536" cy="526" r="4" fill="#fff1ce" stroke="none" />
+                </g>
+                <circle cx="290" cy="586" r="8" fill="#e98d76" /><circle cx="434" cy="593" r="7" fill="#8eaa76" />
+                <g transform="translate(618 354) rotate(-12)">
+                  <path d="M0 13Q-18 -9 0 -18Q18 -8 0 13Z" fill="#e97870" />
+                  <path d="M0 -15L-12 -23L-3 -23L0 -29L5 -22L14 -23L4 -14" fill="#88a875" />
+                  <circle cx="-5" cy="-7" r="1.4" fill="#fff1cd" /><circle cx="5" cy="-3" r="1.4" fill="#fff1cd" />
+                  <circle cx="0" cy="5" r="1.4" fill="#fff1cd" />
+                </g>
+                <g transform="translate(1095 419) rotate(13)">
+                  <path d="M0 13Q-18 -9 0 -18Q18 -8 0 13Z" fill="#e97870" />
+                  <path d="M0 -15L-12 -23L-3 -23L0 -29L5 -22L14 -23L4 -14" fill="#88a875" />
+                  <circle cx="-5" cy="-7" r="1.4" fill="#fff1cd" /><circle cx="5" cy="-3" r="1.4" fill="#fff1cd" />
+                  <circle cx="0" cy="5" r="1.4" fill="#fff1cd" />
+                </g>
+
+                <ellipse cx="839" cy="616" rx="213" ry="45" fill="#704532" opacity=".2" />
+                <ellipse cx="831" cy="599" rx="202" ry="43" fill="url(#ceramic)" stroke="#b48b6a" stroke-width="4" />
+                <ellipse cx="831" cy="592" rx="155" ry="30" fill="#fff5e3" stroke="#c8a47f" stroke-width="5" />
+                <path d="M949 492Q1050 469 1055 533Q1051 584 970 576" fill="none" stroke="#cda986" stroke-width="37" />
+                <path d="M949 492Q1050 469 1055 533Q1051 584 970 576" fill="none" stroke="#f6e8d2" stroke-width="25" />
+                <path d="M738 480Q749 463 831 463Q914 463 927 481L908 580Q899 604 831 605Q761 603 752 580Z" fill="url(#ceramic)" stroke="#b48b6a" stroke-width="5" />
+                <path d="M739 487Q831 513 927 487" fill="none" stroke="#fffaf0" stroke-width="10" opacity=".9" />
+                <ellipse cx="832" cy="487" rx="102" ry="25" fill="url(#espresso)" />
+                <ellipse cx="832" cy="482" rx="88" ry="17" fill="#a86e49" />
+                <path d="M817 472Q778 450 789 426Q796 412 813 415Q807 391 831 385Q856 390 852 414Q877 409 886 427Q895 450 851 473Z" fill="url(#creamFoam)" stroke="#eee0c8" stroke-width="4" />
+                <path d="M790 427L792 402Q793 390 805 401L824 418M850 417L866 398Q879 389 879 405L878 431" fill="#fff9ed" stroke="#eee0c8" stroke-width="4" stroke-linejoin="round" />
+                <path d="M805 433Q812 424 819 433M845 433Q853 424 860 433" fill="none" stroke="#99664b" stroke-width="4" stroke-linecap="round" />
+                <path d="M829 441L833 445L838 441M829 446Q834 452 839 446" fill="none" stroke="#99664b" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="810" cy="443" rx="8" ry="4" fill="#e6a19a" opacity=".8" />
+                <ellipse cx="854" cy="443" rx="8" ry="4" fill="#e6a19a" opacity=".8" />
+                <path d="M784 486Q767 475 753 488Q747 500 760 509Q776 512 790 498ZM874 488Q892 475 907 488Q913 500 899 509Q884 512 869 499Z" fill="url(#creamFoam)" stroke="#eee0c8" stroke-width="3" />
+                <path d="M782 468Q795 455 811 470Q825 452 839 469Q855 452 869 469" fill="none" stroke="#fffdf5" stroke-width="6" stroke-linecap="round" />
+                <path d="M717 456Q702 442 715 427M944 439Q957 425 947 411" fill="none" stroke="#fff5e3" stroke-width="5" stroke-linecap="round" opacity=".7" />
+                <path d="M682 517L690 532L706 535L690 541L684 557L678 541L663 535L678 531Z" fill="#fff1c8" />
+                <path d="M980 415L985 425L996 428L985 432L981 443L977 432L966 428L977 425Z" fill="#fff1c8" />
+              </g>
+            </svg>
+            <div class="art-caption"><span>miso's first day</span><span>✦</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="briefing-screen is-hidden" id="briefing" aria-labelledby="briefing-title">
+        <div class="briefing-frame">
+          <div class="briefing-decor decor-cup" aria-hidden="true">☕</div>
+          <div class="briefing-decor decor-paw" aria-hidden="true">✿</div>
+          <div class="briefing-card">
+            <a class="briefing-brand" href="#" aria-label="Café Meow"><span>☕</span> Café <b>Meow!</b></a>
+            <div class="briefing-mascot is-hidden" id="briefing-mascot" aria-hidden="true">
+              <svg viewBox="0 0 100 84">
+                <path d="M13 38 17 11Q18 4 25 10L39 23Q51 17 63 23L76 9Q83 3 85 12L89 40Q96 51 89 64 79 82 51 80 22 82 12 64 5 51 13 38Z" fill="#f2d5a5" stroke="#896b59" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M19 30Q25 23 34 29L31 43Q22 47 17 40ZM69 29Q78 22 85 30L86 40Q80 47 71 43Z" fill="#d78c68"/>
+                <path d="M31 49q5-6 10 0m18 0q5-6 10 0M48 54l3 3 4-3m-7 5q5 5 10 0" fill="none" stroke="#705344" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="34" cy="56" r="3" fill="#e9a29a"/><circle cx="68" cy="56" r="3" fill="#e9a29a"/>
+              </svg>
+            </div>
+            <p class="eyebrow">YOUR SHIFT STARTS NOW</p>
+            <h2 id="briefing-title">House special:<br /><span>chaos</span></h2>
+            <div class="briefing-divider"><span>✿</span><i></i><span>✿</span></div>
+            <p class="briefing-objective-label">YOUR SHIFT MENU</p>
+            <ul class="briefing-objectives">
+              <li>Serve the customers</li>
+              <li>Avoid the cats</li>
+              <li>Keep the cats on task</li>
+              <li>Keep the café from collapsing</li>
+            </ul>
+            <button class="start-button" id="begin-shift">
+              <span>Begin your shift</span><span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="briefing-back" id="back-title">← Back to title</button>
+          </div>
+          <div class="briefing-footer"><span>GOOD LUCK, BOSS</span><span>THE CATS ARE ALREADY ON BREAK</span></div>
+        </div>
+      </section>
+
+      <section class="game-screen is-hidden" id="game" aria-label="Café game">
+        <header class="game-header">
+          <div class="brand" role="group" aria-label="Café status"><span class="brand-icon" aria-hidden="true"><i></i></span><span class="header-cafe-status" id="header-cafe-status" aria-live="polite">OPEN</span></div>
+          <div class="shift-label" id="shift-label"><span class="live-dot"></span> MORNING SHIFT <span class="shift-divider">·</span> <span id="clock">09:00 AM</span></div>
+          <div class="header-stats">
+            <button class="catbook-button" id="open-catbook"><span aria-hidden="true">▣</span> Catbook</button>
+            <span class="stat-chip"><b id="tips">0</b> tips</span>
+            <span class="stat-chip mood-chip"><span aria-hidden="true">☻</span> <b id="mood">Good</b> vibes</span>
+          </div>
+        </header>
+
+        <div class="game-content">
+          <nav class="sidebar-toggles" aria-label="Café panels">
+            <button class="sidebar-toggle" id="toggle-staff" type="button" aria-controls="staff-sidebar" aria-expanded="false">Staff</button>
+            <button class="sidebar-toggle" id="toggle-orders" type="button" aria-controls="orders-sidebar" aria-expanded="false">Orders</button>
+          </nav>
+          <section class="cafe-column">
+            <div class="cafe-room" aria-label="Cafe floor. Select a cat to give them a gentle reminder.">
+              <div class="room-wall">
+                <div class="cafe-fairy-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="pawprint-trail is-hidden" id="pawprint-trail" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="4"/><circle cx="5" cy="9" r="2.2"/><circle cx="10" cy="6" r="2.2"/><circle cx="15" cy="6" r="2.2"/><circle cx="20" cy="9" r="2.2"/></svg>
+                  <svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="4"/><circle cx="5" cy="9" r="2.2"/><circle cx="10" cy="6" r="2.2"/><circle cx="15" cy="6" r="2.2"/><circle cx="20" cy="9" r="2.2"/></svg>
+                  <svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="4"/><circle cx="5" cy="9" r="2.2"/><circle cx="10" cy="6" r="2.2"/><circle cx="15" cy="6" r="2.2"/><circle cx="20" cy="9" r="2.2"/></svg>
+                </div>
+                <div class="room-window">
+                  <span class="window-cloud"></span><span class="window-sun"></span><span class="window-bush"></span>
+                  <span class="window-mullion"></span>
+                </div>
+                <div class="room-window room-window-two">
+                  <span class="window-cloud"></span><span class="window-sun"></span><span class="window-bush"></span>
+                  <span class="window-mullion"></span>
+                </div>
+                <div class="wall-picture wall-menu" role="button" aria-label="Café menu. Click to reveal the cats' hidden doodle." aria-pressed="false" tabindex="0">
+                  <b>MENU</b><span>COFFEE</span><span>TEA</span><span>PASTRIES</span>
+                  <svg class="menu-doodle" viewBox="0 0 48 36" aria-hidden="true" focusable="false">
+                    <path d="M5 8 10 3l5 4 5-4 5 5v10c0 8-5 12-10 12S5 26 5 18Z" fill="#d9b795" stroke="#584534" stroke-width="2"/>
+                    <path d="M11 16h1m7 0h1m-7 5c2 2 4 2 6 0" fill="none" stroke="#584534" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M30 19h12v10H30zM42 21h2c3 0 3 5 0 5h-2M32 16c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5" fill="#fff1d9" stroke="#584534" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="wall-clock" role="img" aria-label="Wall clock"><i></i><b></b></div>
+                <div class="wall-shelf" aria-hidden="true"><span class="shelf-cup"></span><span class="shelf-jar"></span><span class="shelf-cup shelf-cup-two"></span></div>
+                <span class="room-lamp"></span>
+                <div class="room-door"><span>OPEN</span><i></i></div>
+                <div class="room-plant plant-left"><i></i><i></i><i></i><span></span></div>
+                <div class="room-plant plant-right"><i></i><i></i><i></i><span></span></div>
+                <div class="counter-scene">
+                  <div class="espresso-machine"><span></span><i></i><b></b></div>
+                    <div class="cash-register"><span>••</span><i></i></div>
+                  <div class="counter-cup cup-left" aria-hidden="true"><i></i></div>
+                  <div class="counter-cup cup-right" aria-hidden="true"><i></i></div>
+                  <div class="counter-surface"></div><div class="counter-base"></div>
+                  <div class="tip-jar" aria-label="Tip jar"><span class="tip-coin"></span><small>tips</small></div>
+                </div>
+                <div class="floor">
+                  <div class="rug"></div>
+                  <div class="cafe-table"><span class="table-top"></span><span class="table-leg"></span><span class="table-leg leg-two"></span><span class="table-vase" aria-hidden="true"><i></i></span></div>
+                  <div class="chair chair-one"></div><div class="chair chair-two"></div>
+                  <div class="cafe-table cafe-table-two"><span class="table-top"></span><span class="table-leg"></span><span class="table-leg leg-two"></span><span class="table-vase" aria-hidden="true"><i></i></span></div>
+                  <div class="chair chair-three"></div><div class="chair chair-four"></div>
+                </div>
+                <button class="worker worker-miso distracted" data-cat="Miso" aria-label="Miso, sitting on the cash register. Click to refocus.">
+                  <span class="worker-name">MISO</span><span class="worker-cathead cat-miso"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span><span class="worker-apron"></span><span class="worker-action">▤</span>
+                </button>
+                <button class="worker worker-mochi distracted" data-cat="Mochi" aria-label="Mochi, sleeping in the pastry display. Click to refocus.">
+                  <span class="worker-name">MOCHI</span><span class="worker-cathead cat-mochi sleepy"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span><span class="worker-apron"></span><span class="worker-action">zZ</span>
+                </button>
+                <button class="worker worker-espresso distracted" data-cat="Espresso" aria-label="Espresso, knocking over a drink. Click to refocus.">
+                  <span class="worker-name">ESPRESSO</span><span class="worker-cathead cat-espresso"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span><span class="worker-apron"></span><span class="worker-action">!</span>
+                </button>
+                <button class="worker worker-biscuit distracted" data-cat="Biscuit" aria-label="Biscuit, stealing napkins. Click to refocus.">
+                  <span class="worker-name">BISCUIT</span><span class="worker-cathead cat-biscuit"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span><span class="worker-apron"></span><span class="worker-action">≋</span>
+                </button>
+                <div class="worker worker-pickles is-hidden" data-cat="Pickles" aria-label="Pickles, visiting after closing."><span class="worker-name">PICKLES</span><span class="worker-cathead cat-pickles sleepy"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span><span class="worker-apron"></span><span class="worker-action">zZ</span></div>
+                <div class="pickles-mess is-hidden" role="img" aria-label="Pickles knocked over two cups, leaving a spill for the morning shift."><span class="spill-puddle"></span><span class="spilled-cup"></span><span class="spilled-cup spilled-cup-two"></span></div>
+                <div class="pastry-display" role="img" aria-label="Pastry case with croissants, strawberry cake, cinnamon buns, and fruit tarts">
+                  <span class="heist-crumb" aria-hidden="true"></span>
+                  <div class="pastry-row">
+                    <span class="pastry-item croissant-pastry"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 28c3-10 9-17 17-17 4 0 7 2 10 5 5-6 11-7 15-1 4 7 1 16-6 19-4-4-9-5-14-1-7-4-14-4-22-5Z" fill="#e9ad63" stroke="#936242" stroke-width="2" stroke-linejoin="round"/><path d="M17 14c-3 5-4 11-2 17m14-15c-2 5-2 10 0 16m10-15c-3 4-4 9-3 14" fill="none" stroke="#f7d18d" stroke-width="2" stroke-linecap="round"/></svg></span>
+                    <span class="pastry-item cake-pastry"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="m7 16 24-9 12 9v17H7Z" fill="#f3d9b4" stroke="#936242" stroke-width="2" stroke-linejoin="round"/><path d="m7 16 24-9v7L7 24Z" fill="#e98e91" stroke="#936242" stroke-width="2" stroke-linejoin="round"/><path d="M31 7c1-5 6-5 7-1 4-1 5 4 2 6l-9 4Z" fill="#d86e72" stroke="#936242" stroke-width="1.5"/><path d="M10 28h27" stroke="#fff1d9" stroke-width="3"/></svg></span>
+                  </div>
+                  <div class="pastry-row">
+                    <span class="pastry-item bun-pastry"><svg viewBox="0 0 48 40" aria-hidden="true"><ellipse cx="24" cy="24" rx="18" ry="12" fill="#d99a58" stroke="#936242" stroke-width="2"/><path d="M12 24c1-7 10-9 15-5 5 4 1 10-4 9-4-1-3-6 1-6" fill="none" stroke="#f5d08c" stroke-width="3" stroke-linecap="round"/><path d="M7 28h34" stroke="#f5e4c4" stroke-width="3" stroke-linecap="round"/></svg></span>
+                    <span class="pastry-item tart-pastry"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M6 27c2-10 8-16 18-16s16 6 18 16l-4 5H10Z" fill="#f0c77e" stroke="#936242" stroke-width="2" stroke-linejoin="round"/><path d="M9 26h30" stroke="#fff0d6" stroke-width="4"/><circle cx="18" cy="18" r="4" fill="#d97479"/><circle cx="29" cy="16" r="4" fill="#d97479"/><circle cx="24" cy="24" r="3" fill="#91a676"/></svg></span>
+                  </div>
+                </div>
+                <div class="customer customer-one"><span class="customer-person person-one"></span></div>
+                <div class="customer customer-two"><span class="customer-person person-two"></span></div>
+                <span class="room-sparkle sparkle-one">✦</span><span class="room-sparkle sparkle-two">✿</span>
+              </div>
+              <div class="room-tip">Tap a cat to refocus</div>
+            </div>
+
+            <aside class="sidebar-panel staff-sidebar is-collapsed" id="staff-sidebar" aria-label="Staff and café treats" aria-hidden="true">
+            <div class="cat-roster">
+              <div class="roster-intro"><span class="roster-icon" aria-hidden="true">✦</span><div><b>Your staff</b></div></div>
+              <div class="roster-cats" id="roster">
+                <button class="roster-cat is-distracted" data-cat="Miso"><span class="roster-emoji roster-miso">●</span><span><b>Miso</b><small>Register seat</small></span><i>●</i></button>
+                <button class="roster-cat is-distracted" data-cat="Mochi"><span class="roster-emoji roster-mochi">●</span><span><b>Mochi</b><small>Pastry nap</small></span><i>●</i></button>
+                <button class="roster-cat is-distracted" data-cat="Espresso"><span class="roster-emoji roster-espresso">●</span><span><b>Espresso</b><small>Drink tumbler</small></span><i>●</i></button>
+                <button class="roster-cat is-distracted" data-cat="Biscuit"><span class="roster-emoji roster-biscuit">●</span><span><b>Biscuit</b><small>Napkin thief</small></span><i>●</i></button>
+                <div class="roster-cat pickles-visit is-hidden" data-cat="Pickles"><span class="roster-emoji roster-pickles">●</span><span><b>Pickles</b><small>After-hours visitor</small></span></div>
+              </div>
+            </div>
+            <div class="attraction-shelf">
+              <div class="attraction-heading"><div><b>Café treats</b></div><span>✦</span></div>
+              <div class="attraction-items">
+                <button class="attraction-item" data-item="foam"><span class="item-doodle foam-doodle"></span><span><b>Milk foam</b><small>for sleepy paws</small></span><i>+</i></button>
+                <button class="attraction-item" data-item="box"><span class="item-doodle box-doodle">▣</span><span><b>Pastry box</b><small>for box lovers</small></span><i>+</i></button>
+                <button class="attraction-item" data-item="cookie"><span class="item-doodle cookie-doodle">◈</span><span><b>Fish cookie</b><small>for mischief</small></span><i>+</i></button>
+                <button class="attraction-item" data-item="laptop"><span class="item-doodle laptop-doodle">▰</span><span><b>Warm laptop</b><small>for sitters</small></span><i>+</i></button>
+                <button class="attraction-item" data-item="spoon"><span class="item-doodle spoon-doodle">✧</span><span><b>Dangling spoon</b><small>for kittens</small></span><i>+</i></button>
+              </div>
+              <p class="attraction-footnote">Each treat works once per shift.</p>
+            </div>
+            </aside>
+          </section>
+
+          <aside class="sidebar-panel orders-column is-collapsed" id="orders-sidebar" aria-label="Shift orders and tasks" aria-hidden="true">
+            <div class="special-card"><span class="special-stamp">HOUSE SPECIAL</span><h3>chaos <span>✧</span></h3><div class="special-doodle" aria-hidden="true"><span class="special-cup"></span><span class="special-cup"></span></div></div>
+            <div class="orders-card">
+              <div class="orders-heading"><div><p class="eyebrow">THE MORNING RUSH</p><h2>Orders <span id="order-count">2</span></h2></div><span class="order-icon">▤</span></div>
+              <div class="order-list" id="orders">
+                <article class="order-item" data-order="0"><div class="order-customer"><span class="customer-avatar avatar-one"></span><div><b>Maple</b><small>Table by the window</small></div><span class="order-time">1:20</span></div><div class="order-detail"><span>Oat milk latte</span><span>1 croissant</span></div><button class="serve-button" data-serve="0">Serve order <span>→</span></button></article>
+                <article class="order-item" data-order="1"><div class="order-customer"><span class="customer-avatar avatar-two"></span><div><b>Jules</b><small>Table by the plants</small></div><span class="order-time">2:05</span></div><div class="order-detail"><span>Matcha latte</span><span>Strawberry cake</span></div><button class="serve-button" data-serve="1">Serve order <span>→</span></button></article>
+              </div>
+              <div class="kitchen-cooldown is-hidden" id="kitchen-cooldown" aria-live="off">
+                <span id="cooldown-task"></span>
+                <small>Orders resume in <b id="cooldown-countdown">6</b>s</small>
+              </div>
+              <div class="empty-orders is-hidden" id="empty-orders"><span class="empty-cup" aria-hidden="true"><i></i></span><b>All caught up!</b><small>The cats are stretching their paws around the café.</small></div>
+            </div>
+            <div class="upgrade-shop" id="upgrade-shop">
+              <div class="upgrade-heading">
+                <div><p class="eyebrow">TIP JAR SHOP</p><b>Give your café a little glow-up</b></div>
+                <svg class="shop-jar-art" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
+                  <path d="M12 15h32v28H12z" fill="#f5e8cf" stroke="#584534" stroke-width="2"/>
+                  <path d="M17 12h22l3 5H14z" fill="#d8b27b" stroke="#584534" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M23 10h10" stroke="#584534" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="25" cy="27" r="5" fill="#f3d18a" stroke="#584534" stroke-width="1.5"/>
+                  <circle cx="34" cy="32" r="4" fill="#e5b968" stroke="#584534" stroke-width="1.5"/>
+                  <path d="M20 38h16" stroke="#b48b5e" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="upgrade-intro">Happy customers help make this place yours.</p>
+              <button class="upgrade-item" data-upgrade="lights" type="button">
+                <span class="upgrade-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 48" focusable="false">
+                    <path d="M5 9Q32 25 59 9" fill="none" stroke="#584534" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M14 14v7m12-2v8m13-5v8m12-13v8" fill="none" stroke="#96724f" stroke-width="2"/>
+                    <path d="M10 20c-1 4 2 7 4 7s5-3 4-7zM22 25c-1 4 2 7 4 7s5-3 4-7zM35 28c-1 4 2 7 4 7s5-3 4-7zM48 22c-1 4 2 7 4 7s5-3 4-7z" fill="#f4d28a" stroke="#584534" stroke-width="1.5" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="upgrade-copy"><b>Fairy lights</b><small>A warm glow for the walls</small></span>
+                <span class="upgrade-cost"><b class="upgrade-cost-value">20</b><small class="upgrade-cost-label">tips</small></span>
+              </button>
+              <button class="upgrade-item" data-upgrade="seating" type="button">
+                <span class="upgrade-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 48" focusable="false">
+                    <path d="M18 22V12c0-4 3-7 7-7h14c4 0 7 3 7 7v10" fill="#d89391" stroke="#584534" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M13 20h38c4 0 6 3 6 7v8H7v-8c0-4 2-7 6-7Z" fill="#efc6a9" stroke="#584534" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="m13 35-2 9m40-9 2 9M24 24h16" fill="none" stroke="#584534" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M27 27h10" stroke="#fff1d9" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="upgrade-copy"><b>Plush seating</b><small>Refresh the chairs and rug</small></span>
+                <span class="upgrade-cost"><b class="upgrade-cost-value">35</b><small class="upgrade-cost-label">tips</small></span>
+              </button>
+              <button class="upgrade-item" data-upgrade="machine" type="button">
+                <span class="upgrade-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 48" focusable="false">
+                    <path d="M13 10h34v27H13z" fill="#d9aa67" stroke="#584534" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M18 10V6h24v4M18 16h13v13H18z" fill="#f0d093" stroke="#584534" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="39" cy="18" r="3" fill="#9ab29a" stroke="#584534" stroke-width="1.5"/>
+                    <path d="M20 33h20m-16 4v4m13-4v4m-7-7v4" fill="none" stroke="#584534" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M36 28h13v9H36z" fill="#fff1d9" stroke="#584534" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M49 30h3c3 0 3 5 0 5h-3" fill="none" stroke="#584534" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="upgrade-copy"><b>Espresso machine</b><small>A shiny new café centerpiece</small></span>
+                <span class="upgrade-cost"><b class="upgrade-cost-value">50</b><small class="upgrade-cost-label">tips</small></span>
+              </button>
+            </div>
+            <div class="shift-note"><span class="note-icon" aria-hidden="true">✦</span><p id="shift-reminder" aria-live="polite">Happy customers leave bigger tips.</p></div>
+            <button class="back-button" id="back-home">← Back to the welcome mat</button>
+          </aside>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="catbook-backdrop is-hidden" id="catbook-backdrop">
+          <section class="catbook" id="catbook" role="dialog" aria-modal="true" aria-labelledby="catbook-title">
+            <button class="catbook-close" id="close-catbook" aria-label="Close catbook">×</button>
+            <p class="eyebrow">A VERY IMPORTANT LITTLE RECORD</p>
+            <h2 id="catbook-title">The café catbook</h2>
+            <p class="catbook-intro">Every cat has a place here. Even the mysterious ones.</p>
+            <div class="catbook-grid" id="catbook-grid"></div>
+            <p class="catbook-note"><span>♡</span> Serve the last order to meet our after-hours visitor.</p>
+          </section>
+        </div>
+        <div class="shift-photo-backdrop is-hidden" id="shift-photo-backdrop">
+          <section class="shift-photo" role="dialog" aria-modal="true" aria-labelledby="shift-photo-title">
+            <button class="shift-photo-close" id="close-shift-photo" type="button" aria-label="Close perfect-shift photo">×</button>
+            <p class="eyebrow">CAFÉ MEOW! KEEPSAKE</p>
+            <h2 id="shift-photo-title">Perfect shift!</h2>
+            <p>Every order served. The whole crew earned a photo.</p>
+            <div class="photo-frame" aria-hidden="true">
+              <div class="photo-cats">
+                <span class="photo-cat"><span class="worker-cathead cat-miso"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span></span>
+                <span class="photo-cat"><span class="worker-cathead cat-mochi"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span></span>
+                <span class="photo-cat"><span class="worker-cathead cat-espresso"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span></span>
+                <span class="photo-cat"><span class="worker-cathead cat-biscuit"><span class="worker-ear worker-ear-left"></span><span class="worker-ear worker-ear-right"></span><i></i><b></b></span></span>
+              </div>
+              <span class="photo-caption">THE MORNING CREW</span>
+            </div>
+            <button class="photo-okay" id="close-shift-photo-button" type="button">Aww, keep it</button>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
